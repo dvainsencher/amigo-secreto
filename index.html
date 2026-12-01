@@ -57,6 +57,9 @@
   .row > * { flex: 1; }
   .reveal { text-align: center; padding: 32px 18px; }
   .reveal .big { font-size: 2rem; font-weight: 700; margin: 12px 0; word-break: break-word; }
+  .howto summary { font-weight: 600; cursor: pointer; }
+  .howto ol { margin: 12px 0 0; padding-left: 20px; }
+  .howto li + li { margin-top: 6px; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -64,9 +67,19 @@
 <main>
 
   <!-- Tela do organizador -->
-  <section id="setup">
+  <section id="setup" class="hidden">
     <h1>Amigo Secreto</h1>
     <p class="sub">Cadastre os nomes, sorteie e mande um link para cada pessoa. Você não vê quem tirou quem.</p>
+
+    <details class="card howto">
+      <summary>Como usar</summary>
+      <ol>
+        <li>Coloque um nome por linha e toque em Sortear.</li>
+        <li>Mande a cada pessoa o link dela, pelo WhatsApp ou copiando. Não abra os links, eles mostram o resultado.</li>
+        <li>Quem recebe abre o link e vê só o próprio amigo secreto.</li>
+      </ol>
+      <p class="hint">Ninguém tira a si mesmo. O sorteio fica salvo neste navegador até você tocar em Novo sorteio.</p>
+    </details>
 
     <div class="card">
       <div class="field">
@@ -324,6 +337,7 @@
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
     $("links").classList.add("hidden");
     $("setup").classList.remove("hidden");
+    $("names").value = "";
   }
 
   // ---------- início ----------
@@ -334,6 +348,7 @@
     $("draw").onclick = draw;
     $("export").onclick = exportLinks;
     $("reset").onclick = reset;
+    $("setup").classList.remove("hidden");
     const saved = loadState();
     if (saved && saved.items && saved.items.length) renderLinks(saved);
   }
