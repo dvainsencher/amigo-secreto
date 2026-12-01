@@ -1,0 +1,26 @@
+Amigo Secreto
+
+Sorteio de amigo secreto numa página só, sem servidor. Cada pessoa recebe um link que mostra apenas o amigo dela.
+
+Como usar
+
+1. Abra o site e coloque os nomes, um por linha (mínimo de 3).
+2. Toque em Sortear.
+3. Mande a cada pessoa o link dela pelo botão de WhatsApp, compartilhar ou copiar.
+4. Quem recebe abre o link, toca em Ver meu amigo secreto e vê o nome.
+
+Não abra os links que você vai mandar: cada um mostra o resultado daquela pessoa.
+
+Detalhes
+
+• Ninguém tira a si mesmo. A lista é embaralhada e cada um tira o seguinte, com o último tirando o primeiro.
+• O sorteio fica salvo no navegador de quem organizou até tocar em Novo sorteio. Dá pra baixar os links num arquivo.
+• O nome sorteado vai cifrado (AES-GCM) no próprio link, depois do #. Essa parte não é enviada ao servidor.
+• A cifra só evita leitura de relance: quem tiver o link consegue ver o resultado.
+• Não há como saber quem já abriu o link.
+
+Publicar
+
+1. Suba o index.html num repositório público.
+2. Em Settings > Pages, escolha a branch main e salve.
+3. O site fica em https://<usuario>.github.io/<repositorio>/.
